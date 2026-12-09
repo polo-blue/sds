@@ -106,14 +106,17 @@ const total = images.length;
           ))}
         </div>
 
-        <div
-          class="absolute bottom-1 left-1/2 -translate-x-1/2 z-10 px-3 py-0.5 text-sm leading-relaxed bg-neutral-lighter/70 rounded-full w-14 text-center tabular-nums"
-          data-gallery-counter
-          aria-live="polite"
-          aria-atomic="true"
-        >
-          <span data-gallery-current>1</span>/{total}
-        </div>
+        {/* A single image has nothing to count: no "1/1" badge */}
+        {total > 1 && (
+          <div
+            class="absolute bottom-1 left-1/2 -translate-x-1/2 z-10 px-3 py-0.5 text-sm leading-relaxed bg-neutral-lighter/70 rounded-full w-14 text-center tabular-nums"
+            data-gallery-counter
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <span data-gallery-current>1</span>/{total}
+          </div>
+        )}
 
         <button
           type="button"
@@ -220,9 +223,14 @@ const total = images.length;
         aria-label="Full-screen image gallery"
       >
         <div class="pg-dialog-topbar absolute top-0 left-0 right-0 z-10 flex items-center justify-between px-4 py-3">
-          <span class="text-sm text-white/70" data-dialog-counter aria-live="polite" aria-atomic="true">
-            <span data-dialog-current>1</span>/{total}
-          </span>
+          {/* The empty span keeps the close button on the right when there is no counter */}
+          {total > 1 ? (
+            <span class="text-sm text-white/70" data-dialog-counter aria-live="polite" aria-atomic="true">
+              <span data-dialog-current>1</span>/{total}
+            </span>
+          ) : (
+            <span />
+          )}
           <button
             type="button"
             class="flex items-center justify-center w-10 h-10 border-none bg-transparent text-white/70 cursor-pointer hover:text-white transition-colors"
